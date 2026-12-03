@@ -38,4 +38,4 @@ DATE:A=>{let p=A.map(a=>W(N(D(a)))),w=p.find(e);if(w)return w;let s2=Date.UTC(p[
 YEAR:PT(0),MONTH:PT(1),DAY:PT(2)},
 FV=v=>e(v)?v:typeof v=='boolean'?v?'TRUE':'FALSE':typeof v=='string'?JSON.stringify(v):v==null?'0':String(v),
 Y2=src=>{G=new Map();let fs=[];for(let l of src.split('\n')){if(!l)continue;let t=l.indexOf('\t'),r=l.slice(0,t),c=l.slice(t+1),x={ref:r,c:r.charCodeAt(0)-64,r:+r.slice(1),v:undefined,f:0};if(c[0]=='='){x.f=c.slice(1);fs.push(x)}else x.v=c[0]=="'"?c.slice(1):c=='TRUE'?!0:c=='FALSE'?!1:/^-?\d+(\.\d+)?$/.test(c)?+c:c;G.set(x.r*32+x.c,x)}return fs.map(x=>x.ref+'\t'+FV(V(x.c,x.r))+'\n').join('')};
-for(let z of f.readdirSync('/input')){f.mkdirSync('/output/'+z,{recursive:!0});f.writeFileSync('/output/'+z+'/values.txt',Y2(f.readFileSync('/input/'+z+'/workbook.txt','utf8')))}
+let ID=process.env.MAKEFUN_INPUT_DIR||'/input',OD=process.env.MAKEFUN_OUTPUT_DIR||'/output';for(let z of f.readdirSync(ID)){f.mkdirSync(OD+'/'+z,{recursive:!0});f.writeFileSync(OD+'/'+z+'/values.txt',Y2(f.readFileSync(ID+'/'+z+'/workbook.txt','utf8')))}
